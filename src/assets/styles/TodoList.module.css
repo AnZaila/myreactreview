@@ -1,0 +1,31 @@
+.todo-list-container {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.todo-list-item{
+  text-align: left;
+  padding: 4px 0;
+}
+
+.todo-lidt-item__title {
+  padding: 0 12px;
+}
+
+.btn {
+  background: none;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  border-radius: 6px;
+}
+
+.todo-delete-btn{
+  background: red;
+  color: #fff;
+}
+
+.todo-check-btn {
+  background: rgb(222, 255, 171);
+  color: green;
+}

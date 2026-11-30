@@ -1,0 +1,9 @@
+.register-form-container {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+.error {
+  color: red;
+  font-size: 12px;
+}
