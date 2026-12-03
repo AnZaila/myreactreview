@@ -1,3 +1,25 @@
+.app-nav {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-nav a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.app-nav a.active {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.route-loading {
+  margin: 16px 0 0;
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
