@@ -21,10 +21,13 @@ export default function RootLayout() {
   return (
     <>
       <nav className="app-nav">
+        {/* end end = "精确匹配到 to 才算激活", 如果不写end，访问/about 也会匹配到 /  */}
         <NavLink to="/" end>
           首页
         </NavLink>
         <NavLink to="/about">关于</NavLink>
+        <NavLink to="/users/1">用户</NavLink>
+        <NavLink to="/post">文章列表</NavLink>
       </nav>
       {isLoading ? <p className="route-loading">{loadingText}</p> : null}
       <Outlet />
