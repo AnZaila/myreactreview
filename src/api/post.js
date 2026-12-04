@@ -1,7 +1,7 @@
-import { get } from './request'
+import { get } from "./request";
 
-export function getPosts() {
-  return get('/posts', { params: { _limit: 10 } })
+export function getPosts(params) {
+  return get("/posts", { params: params });
 }
 
 export function getPostDetail(postId) {
