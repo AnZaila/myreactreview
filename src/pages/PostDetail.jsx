@@ -7,13 +7,14 @@ const PostDetail = () => {
   const [post, setPost] = useState({})
   const navigate = useNavigate()
   //
-  const loadPostData = async () => {
-    const res = await getPostDetail(postId)
-    setPost(() => res)
-  }
-  //
   useEffect(() => {
-    void loadPostData()
+    let ignore = false
+    if (!ignore) {
+      getPostDetail(postId).then(res => {
+        setPost(res)
+      })
+    }
+    return () => { ignore = true }
   }, [postId])
   return (
     <div>
