@@ -28,6 +28,7 @@ export default function RootLayout() {
         <NavLink to="/about">关于</NavLink>
         <NavLink to="/users/1">用户</NavLink>
         <NavLink to="/post">文章列表</NavLink>
+        <NavLink to="/post-tanstack-query">文章列表-TanStack Query</NavLink>
       </nav>
       {isLoading ? <p className="route-loading">{loadingText}</p> : null}
       <Outlet />

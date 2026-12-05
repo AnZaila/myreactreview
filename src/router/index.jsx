@@ -57,6 +57,11 @@ export const router = createBrowserRouter([
         ]
       },
       {
+        path: 'post-tanstack-query',
+        handle: { title: '文章列表-TanStack Query' },
+        lazy: lazyPage(() => import('@/pages/PostListsWithTanStackQuery')),
+      },
+      {
         path: 'post/:postId',
         handle: { title: '文章详情' },
         lazy: lazyPage(() => import('@/pages/PostDetail'))

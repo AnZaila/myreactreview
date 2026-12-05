@@ -5,7 +5,7 @@ import { useNavigate } from "react-router"
 const PostList = () => {
   const [loading, setLoading] = useState(false)
   const [postList, setPostList] = useState([])
-  const [pageParams, setPageParams] = useState({ _page: 0, _limit: 2 })
+  const [pageParams, setPageParams] = useState({ _page: 0, _limit: 4 })
   const navigate = useNavigate()
 
   //
@@ -17,19 +17,39 @@ const PostList = () => {
     setPageParams((prev) => ({ ...prev, _page: prev._page + 1 }))
   }
 
+  // 1、不使用标志位解决竞争态，在StrictMode下会调用两次
+  // useEffect(() => {
+  //   async function load() {
+  //     setLoading(true)
+  //     try {
+  //       const res = await getPosts(pageParams)
+  //       setPostList((prev) => [...prev, ...res])
+  //     } finally {
+  //       setLoading(false)
+  //     }
+  //   }
+  //   // eslint-disable-next-line react-hooks/set-state-in-effect -- 进页后再拉列表
+  //   load()
+  // }, [pageParams])
+
+  // 2、使用标志位
   useEffect(() => {
+    let cancelled = false
     async function load() {
       setLoading(true)
       try {
         const res = await getPosts(pageParams)
-        setPostList((prev) => [...prev, ...res])
+        if (cancelled) return
+        setPostList((prev) => (pageParams._page === 0 ? res : [...prev, ...res]))
       } finally {
-        setLoading(false)
+        if (!cancelled) setLoading(false)
       }
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- 进页后再拉列表
     load()
+    return () => { cancelled = true }
   }, [pageParams])
+
+  // 3、使用 TanStack Query（见另一个页面）
   return (
     <div>
       <h2 className="p-2">文章列表</h2>
